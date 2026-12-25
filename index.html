@@ -1,75 +1,272 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b16">
-<title>Nexora — Social, Your Way</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nexora</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#090b16;--panel:#111526;--panel2:#171d31;--line:#272e46;--text:#f4f6ff;--muted:#9ba5c0;--purple:#9b7bff;--cyan:#62e4ef;--pink:#f58bc8;--danger:#ff718b;--radius:18px}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#24204a 0,transparent 38%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;border:0;color:inherit}.app{max-width:1320px;margin:auto;display:grid;grid-template-columns:230px minmax(0,650px) 290px;gap:22px;padding:18px}.side,.right{position:sticky;top:18px;height:calc(100dvh - 36px);align-self:start}.brand{font-size:26px;font-weight:900;letter-spacing:-1px;margin:12px 8px 26px;background:linear-gradient(90deg,var(--purple),var(--cyan));background-clip:text;color:transparent}.nav{display:grid;gap:7px}.nav button,.settingbtn{background:transparent;text-align:left;padding:13px 14px;border-radius:13px;color:var(--muted)}.nav button.active,.nav button:hover,.settingbtn:hover{background:var(--panel2);color:var(--text)}.primary{background:linear-gradient(100deg,#8d6bff,#5dcddd);color:#080b16;font-weight:800;border-radius:14px;padding:13px 18px}.side .primary{width:100%;margin:18px 0}.card{background:rgba(17,21,38,.94);border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin-bottom:14px}.top{display:flex;align-items:center;justify-content:space-between;margin:6px 0 15px}.top h2{font-size:21px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}.pill{border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--muted);font-size:12px}.composer textarea,.field,textarea.field{width:100%;background:#0c1020;border:1px solid var(--line);color:var(--text);padding:12px;border-radius:12px;outline:none}.composer textarea{resize:vertical;min-height:75px}.row{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--cyan));display:grid;place-items:center;color:#101322;font-weight:900;flex:none}.posthead{display:flex;gap:10px;align-items:center}.postbody{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;margin:14px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}.actions button,.ghost{background:transparent;color:var(--muted);padding:8px 10px;border-radius:10px}.actions button:hover,.ghost:hover{background:var(--panel2);color:var(--text)}.trend{padding:11px 0;border-bottom:1px solid var(--line)}.trend:last-child{border:0}.hide{display:none!important}.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:16px;z-index:9}.modalbox{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}.modalbox h2{margin-top:0}.modalbox input{margin:7px 0}.modalbox .primary{width:100%;margin-top:10px}.tabs{display:flex;gap:7px;margin-bottom:12px}.tabs button{padding:9px 12px;border-radius:10px;background:var(--panel2);color:var(--muted)}.tabs button.active{color:var(--text);outline:1px solid var(--purple)}.notice{padding:12px;border-radius:12px;background:#202640;color:var(--muted);font-size:13px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#242b43;padding:12px 16px;border:1px solid var(--line);border-radius:12px;z-index:20;max-width:90%;text-align:center}.profilecover{height:110px;border-radius:14px;background:linear-gradient(110deg,#755bda,#3a9fae,#a95e9a);margin-bottom:-28px}.profileline{display:flex;align-items:end;justify-content:space-between;margin:0 4px 12px}.profileline .avatar{width:66px;height:66px;border:4px solid var(--panel)}.mobilebar{display:none}.right h3{margin:4px 0 10px}.link{color:var(--cyan);text-decoration:none}.empty{text-align:center;padding:28px 10px;color:var(--muted)}
-@media(max-width:980px){.app{grid-template-columns:190px minmax(0,1fr)}.right{display:none}}
-@media(max-width:650px){.app{display:block;padding:12px 12px 82px}.side{display:none}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#0e1324ed;backdrop-filter:blur(12px);border-top:1px solid var(--line);justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}.mobilebar button{background:transparent;color:var(--muted);font-size:11px;padding:6px}.mobilebar b{display:block;font-size:18px}.card{padding:14px}.top h2{font-size:19px}}
+:root{color-scheme:dark;--bg:#0a1128;--s:#111b3a;--l:#24315a;--t:#edf0ff;--m:#96a1c8;--v:#b9a7ff;--c:#6fe0e8;--r:#ff9db0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;margin:0 0 12px;line-height:1.15}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:8px 12px;border-radius:8px}
+button:hover{background:var(--s)}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+input,textarea{width:100%;background:var(--s);border:1px solid var(--l);border-radius:10px;padding:11px 13px;margin-bottom:10px}
+textarea{resize:vertical;min-height:80px}
+.p{background:var(--v);color:#17103d;font-weight:600}.p:hover{background:var(--c)}
+.app{display:grid;grid-template-columns:220px minmax(0,640px);gap:40px;justify-content:center;padding:0 20px}
+nav{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;padding:24px 0}
+nav h1{font-size:30px;font-weight:800;border-bottom:3px solid var(--c);align-self:flex-start;margin-bottom:24px}
+nav button{text-align:left}nav button.on{color:var(--c);background:var(--s);font-weight:600}
+main{padding:24px 0 60px;min-width:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+#conn{font-size:13px;color:var(--m)}#conn.ok{color:var(--c)}#conn.bad{color:var(--r)}
+.item{border-bottom:1px solid var(--l);padding:18px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.who{font-weight:600;padding:0;color:var(--v)}
+small,.mut{color:var(--m)}
+.acts{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.acts button{color:var(--m)}.acts .on{color:var(--c)}
+.sub{margin:8px 0 0;padding-left:14px;border-left:2px solid var(--l)}
+.mine{text-align:right}
+dialog{background:var(--bg);color:var(--t);border:1px solid var(--l);border-radius:16px;width:min(400px,92vw);padding:24px}
+dialog::backdrop{background:#040816cc}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--t);color:var(--bg);padding:10px 16px;border-radius:10px;max-width:90vw;z-index:9}
+#toast:empty{display:none}
+[hidden]{display:none!important}
+@media(max-width:860px){.app{grid-template-columns:130px minmax(0,1fr);gap:20px;padding:0 14px}}
+@media(max-width:600px){.app{display:block}nav{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;overflow-x:auto;background:var(--bg);border-top:1px solid var(--l);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:5}nav h1{display:none}nav button{white-space:nowrap;font-size:14px}main{padding-bottom:100px}}
 </style>
 </head>
 <body>
 <div class="app">
-<aside class="side">
-<div class="brand">✦ nexora</div>
-<div class="nav" id="nav">
-<button class="active" data-page="home">⌂　Home</button><button data-page="explore">⌕　Explore</button><button data-page="notifications">♧　Notifications</button><button data-page="messages">✉　Messages</button><button data-page="bookmarks">▣　Bookmarks</button><button data-page="profile">◉　Profile</button><button data-page="spotlight">✧　Spotlight</button><button data-page="settings">⚙　Settings</button>
-</div><button class="primary" onclick="focusComposer()">Create post</button>
-<div class="card small" id="sessionCard"><b>Welcome to Nexora</b><p class="muted">Sign in to join the conversation.</p><button class="primary" onclick="showAuth()">Sign in / Sign up</button></div>
-</aside>
+<nav id="nav" aria-label="Menu utama"></nav>
 <main>
-<header class="top"><h2 id="pageTitle">Home</h2><span class="pill" id="connection">Connecting…</span></header>
-<section id="page-home">
-<div class="card composer" id="composerCard"><div class="row"><div class="avatar" id="composerAvatar">N</div><b id="composerName">What's happening?</b></div><textarea id="postText" placeholder="Share something with Nexora…" maxlength="2000"></textarea><div class="row between" style="margin-top:10px"><span class="muted small">Keep it kind. Max 2,000 characters.</span><button class="primary" onclick="createPost()">Post</button></div></div>
-<div class="tabs"><button class="active">For you</button><button onclick="toast('Following feed will be added after follow queries are connected.')">Following</button><button onclick="loadFeed()">Latest ↻</button></div>
-<div id="feed"><div class="empty">Loading posts…</div></div>
-</section>
-<section id="page-explore" class="hide"><div class="card"><input id="searchBox" class="field" placeholder="Search posts and people…" oninput="searchLocal()"></div><div id="searchResults"></div><div class="card"><h3>Trending on Nexora</h3><div class="trend">#NexoraCommunity <span class="muted small">Explore the community</span></div><div class="trend">#CreatorCorner</div><div class="trend">#DailyMoments</div></div></section>
-<section id="page-notifications" class="hide"><div class="card"><h3>Notifications</h3><p class="muted">Notifications will appear here as notification support is added.</p></div></section>
-<section id="page-messages" class="hide"><div class="card"><h3>Nexora Chat</h3><p class="muted">Private messaging is not enabled yet. We will add it with secure conversation policies before launch.</p></div></section>
-<section id="page-bookmarks" class="hide"><div class="card"><h3>Bookmarks</h3><p class="muted">Bookmark storage will be connected in a later database update.</p></div></section>
-<section id="page-profile" class="hide"><div id="profileView" class="card"><div class="empty">Sign in to view your profile.</div></div></section>
-<section id="page-spotlight" class="hide"><div class="card"><h3>✧ Nexora Spotlight</h3><p class="muted">A curated space for featured community posts. Owner curation will be enabled after server-side role setup.</p></div></section>
-<section id="page-settings" class="hide"><div class="card"><h3>Account & security</h3><p id="accountInfo" class="muted">Not signed in.</p><button class="ghost" onclick="showAuth()">Sign in / Create account</button><button class="ghost" onclick="resetPassword()">Reset password</button><button class="ghost" onclick="signOut()">Sign out</button></div><div class="card"><h3>Community trust</h3><p class="muted">Do not impersonate public figures, creators, brands, or organizations. Fan accounts should be clearly labeled. Verification requires authorization review.</p></div><div class="card hide" id="ownerPanel"><h3>Owner Control Center</h3><p class="muted">Owner tools are intentionally disabled until the Owner role is assigned securely on the server. Do not grant Owner status from this page.</p></div></section>
+<header><h2 id="title">Beranda</h2><span><span id="conn">Menghubungkan…</span> <button id="retry" data-a="retry" hidden>Coba lagi</button></span></header>
+<div id="view"></div>
 </main>
-<aside class="right"><div class="card"><h3>What's happening</h3><div class="trend"><b>#Nexora</b><div class="muted small">Your social space</div></div><div class="trend"><b>#Community</b><div class="muted small">Connect respectfully</div></div></div><div class="card"><h3>Official Nexora</h3><div class="row"><div class="avatar">N</div><div><b>Nexora</b><div class="muted small">@nexora</div></div></div><p class="muted small">Official announcements will appear here after the official account is created.</p></div><div class="muted small">Nexora preview · Built with Supabase</div></aside>
 </div>
-<nav class="mobilebar"><button onclick="go('home')"><b>⌂</b>Home</button><button onclick="go('explore')"><b>⌕</b>Explore</button><button onclick="focusComposer()"><b>＋</b>Post</button><button onclick="go('notifications')"><b>♧</b>Alerts</button><button onclick="go('profile')"><b>◉</b>Profile</button></nav>
-<div id="authModal" class="modal hide"><div class="modalbox"><div class="row between"><h2 id="authTitle">Welcome to Nexora</h2><button class="ghost" onclick="hideAuth()">✕</button></div><div class="tabs"><button id="loginTab" class="active" onclick="setAuthMode('login')">Login</button><button id="signupTab" onclick="setAuthMode('signup')">Sign up</button></div><input id="authEmail" class="field" type="email" autocomplete="email" placeholder="Email address"><input id="authPassword" class="field" type="password" autocomplete="current-password" placeholder="Password (at least 8 characters)"><input id="authUsername" class="field hide" placeholder="Username (3–24 characters)"><button class="primary" id="authSubmit" onclick="submitAuth()">Login</button><p class="muted small">Use your own email. Never share your password. Email confirmation may be required.</p><p id="authError" class="small" style="color:var(--danger)"></p></div></div>
-<div id="toast" class="toast hide"></div>
+<dialog id="auth">
+<h3 id="authTitle"></h3>
+<form id="authForm">
+<input name="email" type="email" placeholder="Email" autocomplete="email">
+<input name="username" placeholder="Username (huruf kecil, angka, _)" autocomplete="username">
+<input name="password" type="password" placeholder="Password (min. 8 karakter)">
+<button class="p">Lanjutkan</button>
+<button type="button" data-a="close">Tutup</button>
+</form>
+<p id="authErr" style="color:var(--r)"></p>
+<div id="authAlt"><button data-a="mode" data-id="login">Masuk</button><button data-a="mode" data-id="signup">Daftar</button><button data-a="mode" data-id="forgot">Lupa password</button></div>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-(() => {
 'use strict';
-const SUPABASE_URL = 'https://yjyiwqlmrweecavroggi.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_C6DZU2Iw_fNF63mT3I5Hqg_1Uew9yeJ';
-let sb = null, currentUser = null, authMode = 'login', postsCache = [];
-const $ = id => document.getElementById(id);
-window.toast = function(message){const el=$('toast');el.textContent=message;el.classList.remove('hide');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>el.classList.add('hide'),3500)};
-function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function initials(s){return (s||'N').trim().slice(0,1).toUpperCase();}
-window.go = function(page){document.querySelectorAll('main>section').forEach(x=>x.classList.add('hide'));const target=$('page-'+page);if(target)target.classList.remove('hide');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('pageTitle').textContent=({home:'Home',explore:'Explore',notifications:'Notifications',messages:'Messages',bookmarks:'Bookmarks',profile:'Profile',spotlight:'Spotlight',settings:'Settings'})[page]||'Nexora';if(page==='profile')loadProfile();if(page==='home')loadFeed();};
-window.focusComposer=()=>{go('home');$('postText').focus()};
-window.showAuth=()=>{$('authModal').classList.remove('hide');$('authError').textContent=''};
-window.hideAuth=()=>{$('authModal').classList.add('hide')};
-window.setAuthMode=function(mode){authMode=mode;$('loginTab').classList.toggle('active',mode==='login');$('signupTab').classList.toggle('active',mode==='signup');$('authUsername').classList.toggle('hide',mode!=='signup');$('authTitle').textContent=mode==='login'?'Welcome back':'Create your Nexora account';$('authSubmit').textContent=mode==='login'?'Login':'Create account';$('authError').textContent=''};
-function setSession(user){currentUser=user;$('sessionCard').innerHTML=user?`<b>${escapeHTML(user.email)}</b><p class="muted small">Signed in to Nexora</p><button class="ghost" onclick="signOut()">Sign out</button>`:`<b>Welcome to Nexora</b><p class="muted">Sign in to join the conversation.</p><button class="primary" onclick="showAuth()">Sign in / Sign up</button>`;$('composerName').textContent=user?user.email:'What's happening?';$('composerAvatar').textContent=initials(user?.email);$('accountInfo').textContent=user?`Signed in as ${user.email}`:'Not signed in.';if(user)loadProfile();};
-async function submitAuth(){if(!sb)return toast('Supabase client belum siap.');const email=$('authEmail').value.trim(),password=$('authPassword').value,username=$('authUsername').value.trim().toLowerCase();$('authError').textContent='';if(!email||!password)return $('authError').textContent='Isi email dan password.';if(password.length<8)return $('authError').textContent='Password minimal 8 karakter.';try{if(authMode==='signup'){if(!/^[a-z0-9_]{3,24}$/.test(username))return $('authError').textContent='Username 3–24 karakter: huruf kecil, angka, underscore.';const {data,error}=await sb.auth.signUp({email,password,options:{data:{username}}});if(error)throw error;if(data.user&&!data.session){toast('Pendaftaran berhasil. Periksa email untuk konfirmasi.');hideAuth();return;}if(data.user){await ensureProfile(data.user,username);toast('Akun berhasil dibuat.');hideAuth();}}else{const {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;await ensureProfile(data.user);toast('Login berhasil.');hideAuth();}}catch(e){$('authError').textContent=e.message||'Terjadi kesalahan.';}}
-async function ensureProfile(user,preferred){const username=(preferred||user.user_metadata?.username||('user_'+user.id.slice(0,8))).toLowerCase();const {data}=await sb.from('profiles').select('id').eq('id',user.id).maybeSingle();if(!data){const {error}=await sb.from('profiles').insert({id:user.id,username,display_name:username,role:'user'});if(error&&error.code!=='23505')throw error;}}
-window.signOut=async()=>{if(!sb)return;const {error}=await sb.auth.signOut();if(error)return toast(error.message);setSession(null);toast('Kamu sudah logout.');go('home')};
-window.resetPassword=async()=>{if(!sb)return;const email=$('authEmail').value.trim();if(!email)return toast('Masukkan email di formulir login terlebih dahulu.');const {error}=await sb.auth.resetPasswordForEmail(email);toast(error?'Gagal: '+error.message:'Jika email terdaftar, tautan reset akan dikirim.')};
-window.createPost=async()=>{if(!currentUser)return showAuth();const content=$('postText').value.trim();if(!content)return toast('Tulis sesuatu terlebih dahulu.');if(content.length>2000)return toast('Postingan terlalu panjang.');try{await ensureProfile(currentUser);const {error}=await sb.from('posts').insert({user_id:currentUser.id,content});if(error)throw error;$('postText').value='';toast('Postingan diterbitkan.');await loadFeed()}catch(e){toast('Posting gagal: '+e.message)}};
-async function loadFeed(){if(!sb)return;const box=$('feed');try{const {data,error}=await sb.from('posts').select('id,user_id,content,created_at,profiles(username,display_name)').order('created_at',{ascending:false}).limit(50);if(error)throw error;postsCache=data||[];box.innerHTML=postsCache.length?postsCache.map(p=>`<article class="card"><div class="posthead"><div class="avatar">${escapeHTML(initials(p.profiles?.display_name||p.profiles?.username))}</div><div><b>${escapeHTML(p.profiles?.display_name||p.profiles?.username||'Nexora user')}</b><div class="muted small">@${escapeHTML(p.profiles?.username||'user')} · ${new Date(p.created_at).toLocaleString()}</div></div></div><div class="postbody">${escapeHTML(p.content)}</div><div class="actions"><button onclick="likePost('${p.id}')">♡ Like</button><button onclick="toast('Komentar akan diaktifkan setelah kebijakan komentar selesai diuji.')">♧ Comment</button><button onclick="bookmarkPost('${p.id}')">▣ Bookmark</button></div></article>`).join(''):'<div class="card empty">Belum ada postingan. Jadilah yang pertama berbagi!</div>'}catch(e){box.innerHTML=`<div class="card notice">Feed belum dapat dimuat: ${escapeHTML(e.message)}. Pastikan tabel dan kebijakan database sudah siap.</div>`}}
-window.likePost=async id=>{if(!currentUser)return showAuth();const {error}=await sb.from('likes').insert({user_id:currentUser.id,post_id:id});if(error&&error.code!=='23505')toast('Like gagal: '+error.message);else toast('Disukai.')};
-window.bookmarkPost=id=>toast('Bookmark online akan ditambahkan pada pembaruan database berikutnya.');
-async function loadProfile(){const box=$('profileView');if(!currentUser){box.innerHTML='<div class="empty">Sign in to view your profile.</div>';return}try{await ensureProfile(currentUser);const {data,error}=await sb.from('profiles').select('username,display_name,bio,role').eq('id',currentUser.id).single();if(error)throw error;box.innerHTML=`<div class="profilecover"></div><div class="profileline"><div class="avatar">${escapeHTML(initials(data.display_name||data.username))}</div></div><h2>${escapeHTML(data.display_name||data.username)}</h2><p class="muted">@${escapeHTML(data.username)}</p><p>${escapeHTML(data.bio||'No bio yet.')}</p><span class="pill">${data.role==='owner'?'Owner':'Member'}</span><p class="muted small">${escapeHTML(currentUser.email)}</p>`; }catch(e){box.innerHTML=`<div class="notice">Profil belum dapat dimuat: ${escapeHTML(e.message)}</div>`}}
-window.searchLocal=()=>{const q=$('searchBox').value.toLowerCase();const results=postsCache.filter(p=>(p.content||'').toLowerCase().includes(q));$('searchResults').innerHTML=q?results.map(p=>`<div class="card">${escapeHTML(p.content)}</div>`).join(''):'<p class="muted">Ketik kata untuk mencari postingan yang sudah dimuat.</p>'};
-async function init(){try{if(!window.supabase?.createClient){$('connection').textContent='Library unavailable';toast('Supabase SDK gagal dimuat. Periksa koneksi internet.');return}sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);$('connection').textContent='Supabase connected';const {data:{session}}=await sb.auth.getSession();setSession(session?.user||null);sb.auth.onAuthStateChange((_event,session)=>{setSession(session?.user||null)});await loadFeed()}catch(e){$('connection').textContent='Connection error';toast(e.message)}}
-document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
-init();
-})();
+const URL_='https://yjyiwqlmrweecavroggi.supabase.co', KEY='sb_publishable_C6DZU2Iw_fNF63mT3I5Hqg_1Uew9yeJ';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const when=d=>new Date(d).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});
+let sb,me=null,ready=false,owner=false,page='home',arg=null,mode='login',seq=0,timer;
+const toast=m=>{$('toast').textContent=m;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').textContent='',4000)};
+const q=async p=>{const r=await p;if(r.error)throw r.error;return r};
+const btn=(a,id,label,cls='')=>`<button type="button" data-a="${a}" data-id="${esc(id)}" class="${cls}">${label}</button>`;
+const empty=t=>`<p class="mut">${t}</p>`;
+
+function nav(unread=0){
+ const items=[['home','Beranda'],['explore','Cari']];
+ if(me){if(ready)items.push(['notifs','Notifikasi'+(unread?` (${unread})`:'')],['messages','Pesan'],['bookmarks','Tersimpan']);
+  items.push(['profile','Profil']);if(owner)items.push(['owner','Owner'])}
+ $('nav').innerHTML='<h1>Nexora</h1>'+items.map(([k,v])=>btn('go',k,v,page===k?'on':'')).join('')+(me?btn('logout','','Keluar'):btn('login','','Masuk / Daftar','p'));
+}
+async function names(ids){
+ ids=[...new Set(ids.filter(Boolean))];if(!ids.length)return{};
+ const {data}=await q(sb.from('profiles').select('id,username,display_name').in('id',ids));
+ return Object.fromEntries(data.map(p=>[p.id,p]));
+}
+const who=(map,id)=>btn('user',id,esc(map[id]?.display_name||map[id]?.username||'Pengguna'),'who');
+
+async function postsHTML(posts){
+ if(!posts.length)return empty('Belum ada postingan.');
+ const ids=posts.map(p=>p.id);let likes=[],coms=[],marks=[];
+ if(ready){
+  const r=await Promise.all([q(sb.from('likes').select('post_id,user_id').in('post_id',ids)),q(sb.from('nx_comments').select('*').in('post_id',ids).order('created_at')),me?q(sb.from('nx_bookmarks').select('post_id').in('post_id',ids)):{data:[]}]);
+  [likes,coms,marks]=r.map(x=>x.data);
+ }
+ const map=await names([...posts,...coms].map(x=>x.user_id));
+ return posts.map(p=>{
+  const l=likes.filter(x=>String(x.post_id)===String(p.id)),c=coms.filter(x=>String(x.post_id)===String(p.id));
+  const liked=l.some(x=>x.user_id===me?.id),saved=marks.some(x=>String(x.post_id)===String(p.id));
+  return `<article class="item">${who(map,p.user_id)} <small>@${esc(map[p.user_id]?.username)} · ${when(p.created_at)}</small><div>${esc(p.content)}</div><div class="acts">${ready?btn('like',p.id,(liked?'Disukai ':'Suka ')+l.length,liked?'on':'')+btn('toggle',p.id,'Komentar '+c.length)+(me?btn('mark',p.id,saved?'Tersimpan':'Simpan',saved?'on':''):''):''}${me&&(p.user_id===me.id||owner)?btn('delpost',p.id,'Hapus'):''}</div>${ready?`<div class="sub" id="c-${esc(p.id)}" hidden>${c.map(x=>`<div>${who(map,x.user_id)} ${esc(x.content)} ${me&&(x.user_id===me.id||owner)?btn('delcom',x.id,'Hapus'):''}</div>`).join('')}${me?`<form data-f="comment" data-id="${esc(p.id)}"><input name="text" maxlength="500" placeholder="Tulis komentar" required><button class="p">Kirim</button></form>`:empty('Masuk untuk berkomentar.')}</div>`:''}</article>`}).join('');
+}
+const getPosts=f=>q(f(sb.from('posts').select('id,user_id,content,created_at')).order('created_at',{ascending:false}).limit(50)).then(r=>r.data);
+
+const views={
+ async home(){return (me?`<form data-f="post"><textarea name="text" maxlength="2000" placeholder="Apa yang sedang terjadi?" required></textarea><button class="p">Terbitkan</button></form>`:empty('Masuk untuk membuat postingan.'))+await postsHTML(await getPosts(x=>x))},
+ async explore(){
+  const form=`<form data-f="search"><input name="text" placeholder="Cari orang atau isi postingan" value="${esc(arg||'')}" required><button class="p">Cari</button></form>`;
+  if(!arg)return form;
+  const like='%'+arg.replace(/[\\%_]/g,'\\$&')+'%';
+  const [u,p]=await Promise.all([q(sb.from('profiles').select('id,username,display_name').ilike('username',like).limit(20)),getPosts(x=>x.ilike('content',like))]);
+  return form+u.data.map(x=>`<div class="item">${btn('user',x.id,'@'+esc(x.username),'who')}</div>`).join('')+await postsHTML(p);
+ },
+ async profile(){
+  const id=arg||me?.id;if(!id)return empty('Masuk untuk melihat profil.');
+  const {data:p}=await q(sb.from('profiles').select('id,username,display_name,bio').eq('id',id).maybeSingle());
+  if(!p)return empty('Profil tidak ditemukan.');
+  let h=`<h3>${esc(p.display_name||p.username)}</h3><small>@${esc(p.username)}</small><p>${esc(p.bio)}</p>`;
+  if(ready){
+   const count=c=>q(sb.from('nx_follows').select('*',{count:'exact',head:true}).eq(c,id)).then(r=>r.count);
+   const [a,b]=await Promise.all([count('following_id'),count('follower_id')]);
+   h+=`<p class="mut">${a} pengikut, ${b} diikuti</p>`;
+   if(me&&id!==me.id){const {data:f}=await q(sb.from('nx_follows').select('*').eq('follower_id',me.id).eq('following_id',id));h+=btn('follow',id,f.length?'Berhenti mengikuti':'Ikuti','p')+btn('chat',id,'Kirim pesan')}
+  }
+  if(id===me?.id)h+=`<form data-f="profile"><input name="display_name" maxlength="50" placeholder="Nama tampilan" value="${esc(p.display_name)}" required><textarea name="bio" maxlength="160" placeholder="Bio">${esc(p.bio)}</textarea><button class="p">Simpan profil</button></form>`;
+  return h+await postsHTML(await getPosts(x=>x.eq('user_id',id)));
+ },
+ async bookmarks(){
+  const {data}=await q(sb.from('nx_bookmarks').select('post_id').order('created_at',{ascending:false}).limit(50));
+  return postsHTML(data.length?await getPosts(x=>x.in('id',data.map(b=>b.post_id))):[]);
+ },
+ async notifs(){
+  const {data}=await q(sb.from('nx_notifications').select('*').order('created_at',{ascending:false}).limit(50));
+  const map=await names(data.map(n=>n.actor_id));
+  if(data.some(n=>!n.read))await q(sb.from('nx_notifications').update({read:true}).eq('user_id',me.id).eq('read',false));
+  const text={like:'menyukai postingan Anda',comment:'mengomentari postingan Anda',follow:'mengikuti Anda',message:'mengirim pesan'};
+  return data.map(n=>`<div class="item">${who(map,n.actor_id)} ${text[n.type]||''} <small>${when(n.created_at)}</small></div>`).join('')||empty('Belum ada notifikasi.');
+ },
+ async messages(){
+  const {data}=await q(sb.from('nx_messages').select('*').order('created_at',{ascending:false}).limit(200));
+  const other=m=>m.sender_id===me.id?m.recipient_id:m.sender_id;
+  if(!arg){const ids=[...new Set(data.map(other))],map=await names(ids);
+   return ids.map(i=>{const m=data.find(x=>other(x)===i);return `<div class="item">${btn('chat',i,esc(map[i]?.display_name||map[i]?.username),'who')}<div class="mut">${esc(m.content.slice(0,80))}</div></div>`}).join('')||empty('Belum ada pesan. Buka profil seseorang untuk mulai.')}
+  const map=await names([arg]);
+  const {data:t}=await q(sb.from('nx_messages').select('*').or(`and(sender_id.eq.${me.id},recipient_id.eq.${arg}),and(sender_id.eq.${arg},recipient_id.eq.${me.id})`).order('created_at',{ascending:false}).limit(100));
+  return `<h3>${who(map,arg)}</h3><div id="thread">${thread(t)}</div><form data-f="message"><input name="text" maxlength="2000" placeholder="Tulis pesan" autocomplete="off" required><button class="p">Kirim</button></form>`;
+ },
+ async owner(){
+  if(!owner)return empty('Akses ditolak.');
+  const [{data:s},{data:u}]=await Promise.all([q(sb.rpc('nx_owner_stats')),q(sb.rpc('nx_owner_users'))]);
+  return `<p>${s.users} akun, ${s.posts} postingan, ${s.comments} komentar, ${s.banned} dibekukan.</p><p class="mut">Hapus postingan atau komentar langsung dari Beranda.</p>`+u.map(x=>`<div class="item">${btn('user',x.id,'@'+esc(x.username),'who')} ${x.id===me.id?'<small>(Anda)</small>':btn('ban',x.id+'|'+!x.banned,x.banned?'Pulihkan':'Bekukan')}</div>`).join('');
+ }
+};
+const thread=t=>[...t].reverse().map(m=>`<div class="item ${m.sender_id===me.id?'mine':''}">${esc(m.content)}<br><small>${when(m.created_at)}</small></div>`).join('');
+
+async function render(){
+ const n=++seq;clearInterval(timer);
+ $('title').textContent={home:'Beranda',explore:'Cari',profile:'Profil',bookmarks:'Tersimpan',notifs:'Notifikasi',messages:'Pesan',owner:'Owner Control Center'}[page];
+ nav();if(!sb)return;
+ try{
+  const h=await views[page]();if(n!==seq)return;$('view').innerHTML=h;
+  if(me&&ready){const {count}=await q(sb.from('nx_notifications').select('*',{count:'exact',head:true}).eq('read',false));if(n===seq)nav(count)}
+  if(page==='messages'&&arg)timer=setInterval(async()=>{const {data}=await sb.from('nx_messages').select('*').or(`and(sender_id.eq.${me.id},recipient_id.eq.${arg}),and(sender_id.eq.${arg},recipient_id.eq.${me.id})`).order('created_at',{ascending:false}).limit(100);if(data&&n===seq)$('thread').innerHTML=thread(data)},7000);
+ }catch(e){if(n===seq)$('view').innerHTML=empty('Gagal memuat: '+esc(e.message))}
+}
+const go=(p,a=null)=>{page=p;arg=a;render()};
+
+async function session(user){
+ me=user;owner=false;
+ if(me){
+  const {data}=await sb.from('profiles').select('id').eq('id',me.id).maybeSingle();
+  if(!data){
+   let username=String(me.user_metadata?.username||'').toLowerCase();
+   if(!/^[a-z0-9_]{3,24}$/.test(username))username='user_'+me.id.slice(0,8);
+   let r=await sb.from('profiles').insert({id:me.id,username,display_name:username});
+   if(r.error)r=await sb.from('profiles').insert({id:me.id,username:'user_'+me.id.slice(0,8),display_name:username});
+   if(r.error)toast('Profil gagal dibuat: '+r.error.message);
+  }
+  if(ready)owner=(await sb.rpc('nx_is_owner')).data===true;
+ }else if(!['home','explore'].includes(page)){page='home';arg=null}
+ render();
+}
+function openAuth(m){
+ mode=m;const f=$('authForm');$('authErr').textContent='';
+ $('authTitle').textContent={login:'Masuk',signup:'Buat akun',forgot:'Reset password',newpass:'Password baru'}[m];
+ f.email.hidden=m==='newpass';f.username.hidden=m!=='signup';f.password.hidden=m==='forgot';
+ if(!$('auth').open)$('auth').showModal();
+}
+async function submitAuth(f){
+ const email=f.email.value.trim(),password=f.password.value,username=f.username.value.trim().toLowerCase(),back=location.href.split(/[?#]/)[0];
+ if(mode!=='newpass'&&!email)throw Error('Isi email.');
+ if(mode!=='forgot'&&password.length<8)throw Error('Password minimal 8 karakter.');
+ if(mode==='signup'){
+  if(!/^[a-z0-9_]{3,24}$/.test(username))throw Error('Username 3–24: huruf kecil, angka, _.');
+  const {data}=await q(sb.auth.signUp({email,password,options:{data:{username},emailRedirectTo:back}}));
+  if(!data.session)toast('Cek email Anda untuk konfirmasi.');
+ }else if(mode==='login')await q(sb.auth.signInWithPassword({email,password}));
+ else if(mode==='forgot'){await q(sb.auth.resetPasswordForEmail(email,{redirectTo:back}));toast('Jika email terdaftar, tautan reset dikirim.')}
+ else{await q(sb.auth.updateUser({password}));toast('Password diperbarui.')}
+ f.reset();$('auth').close();
+}
+
+const toggleRow=async(table,match)=>{
+ let s=sb.from(table).select('*').match(match);
+ const {data}=await q(s);
+ await q(data.length?sb.from(table).delete().match(match):sb.from(table).insert(match));
+};
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+ if(a==='go')return go(id);
+ if(a==='retry')return connect();
+ if(a==='close')return $('auth').close();
+ if(!sb)return toast('Belum terhubung.');
+ if(a==='login'||a==='mode')return openAuth(id||'login');
+ if(a==='user')return go('profile',id);
+ if(a==='toggle'){const el=$('c-'+id);el.hidden=!el.hidden;return}
+ if(a==='logout'){const {error}=await sb.auth.signOut();return error&&toast(error.message)}
+ if(!me)return openAuth('login');
+ if(a==='chat')return go('messages',id);
+ b.disabled=true;
+ try{
+  if(a==='like')await toggleRow('likes',{post_id:id,user_id:me.id});
+  if(a==='mark')await toggleRow('nx_bookmarks',{post_id:id,user_id:me.id});
+  if(a==='follow')await toggleRow('nx_follows',{follower_id:me.id,following_id:id});
+  if(a==='delpost'||a==='delcom'){
+   if(!confirm('Hapus permanen?'))return;
+   const {data}=await q(sb.from(a==='delpost'?'posts':'nx_comments').delete().eq('id',id).select('id'));
+   if(!data.length)throw Error('Tidak diizinkan.');
+  }
+  if(a==='ban'){const [u,v]=id.split('|');await q(sb.rpc('nx_set_ban',{target:u,ban:v==='true'}))}
+  await render();
+ }catch(err){toast(err.message)}finally{b.disabled=false}
+});
+document.addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target,b=f.querySelector('button'),kind=f.dataset.f;
+ const text=f.elements.text?.value.trim();
+ b.disabled=true;
+ try{
+  if(!sb)throw Error('Belum terhubung.');
+  if(f.id==='authForm')return await submitAuth(f);
+  if(kind==='search')return go('explore',text);
+  if(!text&&kind!=='profile')return;
+  if(kind==='post')await q(sb.from('posts').insert({user_id:me.id,content:text}));
+  if(kind==='comment')await q(sb.from('nx_comments').insert({user_id:me.id,post_id:f.dataset.id,content:text}));
+  if(kind==='message')await q(sb.from('nx_messages').insert({sender_id:me.id,recipient_id:arg,content:text}));
+  if(kind==='profile'){await q(sb.from('profiles').update({display_name:f.elements.display_name.value.trim(),bio:f.elements.bio.value.trim()}).eq('id',me.id));toast('Profil disimpan.')}
+  await render();
+  if(kind==='comment'){const el=$('c-'+f.dataset.id);if(el)el.hidden=false}
+ }catch(err){f.id==='authForm'?$('authErr').textContent=err.message:toast(err.message)}finally{b.disabled=false}
+});
+
+function status(text,cls){$('conn').textContent=text;$('conn').className=cls;$('retry').hidden=cls!=='bad'}
+const limit=p=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(Error('Waktu koneksi habis')),10000))]);
+let listening=false;
+async function connect(){
+ status('Menghubungkan…','');
+ try{
+  if(!window.supabase)throw Error('Library Supabase gagal dimuat. Muat ulang halaman');
+  sb=sb||window.supabase.createClient(URL_,KEY);
+  await limit(q(sb.from('posts').select('id').limit(1)));
+  const v=await limit(sb.rpc('nx_version'));ready=v.data===1;
+  status(ready?'Terhubung':'Terhubung, setup database belum dijalankan','ok');
+  const {data}=await limit(sb.auth.getSession());
+  if(!listening){listening=true;sb.auth.onAuthStateChange((ev,s)=>setTimeout(()=>{
+   if(ev==='PASSWORD_RECOVERY')openAuth('newpass');
+   if((s?.user?.id||null)!==(me?.id||null))session(s?.user||null)},0))}
+  await session(data.session?.user||null);
+ }catch(e){status('Tidak terhubung','bad');$('view').innerHTML=empty(esc(e.message||'Periksa internet Anda.'))}
+}
+nav();connect();
 </script>
-</body></html>
+</body>
+</html>
